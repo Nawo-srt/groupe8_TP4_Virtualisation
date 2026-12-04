@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portail du campus – Groupe __GROUPE__</title>
+  <style>
+    :root {
+      --fond: #eef3f9; --carte: #ffffff; --texte: #1b2a41; --discret: #5b6b82;
+      --accent: #0f766e; --bord: #d5deea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --fond: #0f172a; --carte: #172036; --texte: #e6edf7; --discret: #9fb0c8;
+              --accent: #5eead4; --bord: #2a3856; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: var(--fond); color: var(--texte);
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Arial, sans-serif; }
+    main { width: min(92vw, 520px); background: var(--carte); border: 1px solid var(--bord);
+           border-radius: 16px; padding: 2.4rem 2rem; text-align: center;
+           box-shadow: 0 6px 24px rgba(0, 0, 0, .10); }
+    .kicker { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--discret); }
+    h1 { margin: 0 0 .4rem; font-size: 2rem; }
+    .groupe { margin: 0 0 1.4rem; font-size: 1.25rem; color: var(--accent); font-weight: 600; }
+    .serveur { display: inline-block; margin: 0 0 1.4rem; padding: .45rem 1rem; border-radius: 999px;
+               border: 1px solid var(--accent); color: var(--accent); font-size: .95rem; }
+    .serveur strong { font-family: ui-monospace, "Ubuntu Mono", Menlo, Consolas, monospace; }
+    nav { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+    nav a { color: var(--texte); text-decoration: none; border: 1px solid var(--bord);
+            padding: .5rem .9rem; border-radius: 8px; font-size: .9rem; }
+    nav a:hover { border-color: var(--accent); color: var(--accent); }
+    .note { margin: 1.4rem 0 0; font-size: .78rem; color: var(--discret); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">INGE4 SRT · Virtualisation, conteneurs et cloud</p>
+    <h1>Portail du campus</h1>
+    <p class="groupe">Groupe __GROUPE__</p>
+    <p class="serveur">Page servie par <strong>__SERVEUR__</strong></p>
+    <nav>
+      <a id="lien-adminer" href="#">Base de données (Adminer)</a>
+      <a href="/sante">État du proxy</a>
+    </nav>
+    <p class="note">Actualisez la page : le serveur change entre web-a et web-b.</p>
+  </main>
+  <script>
+    // db.localhost avec le même port que la page courante (ex. 8080)
+    var port = location.port ? ':' + location.port : '';
+    document.getElementById('lien-adminer').href = location.protocol + '//db.localhost' + port + '/';
+  </script>
+</body>
+</html>

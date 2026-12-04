@@ -1,0 +1,92 @@
+name: portail-campus
+
+services:
+  # Reverse proxy : seul service qui publie un port (uniquement sur 127.0.0.1)
+  gateway:
+    image: nginx:1.27.5-alpine
+    container_name: gateway
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - web_net
+      - admin_net
+    # Nginx résout web-a et web-b au démarrage : on attend qu'ils soient prêts.
+    # adminer n'est volontairement pas listé : il est résolu à la demande
+    # (resolver Docker), donc une panne de la base ne bloque pas le portail.
+    depends_on:
+      web-a:
+        condition: service_healthy
+      web-b:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/sante"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  # Portail A : construit l'image portail-campus:1.0
+  web-a:
+    build:
+      context: ./portail
+      args:
+        GROUPE: ${GROUPE:-XX}
+    image: portail-campus:1.0
+    hostname: web-a
+    networks:
+      - web_net
+    restart: unless-stopped
+
+  # Portail B : réutilise la même image (même IMAGE ID), sans la reconstruire
+  web-b:
+    image: portail-campus:1.0
+    pull_policy: never          # l'image est construite par web-a : on ne la télécharge pas
+    hostname: web-b
+    networks:
+      - web_net
+    depends_on:
+      web-a:
+        condition: service_healthy
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:4.8.1
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    networks:
+      - admin_net
+      - data_net
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?définir dans .env}
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-campus}
+      MARIADB_USER: ${MARIADB_USER:?définir dans .env}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?définir dans .env}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - data_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+networks:
+  web_net:      # gateway, web-a, web-b
+  admin_net:    # gateway, adminer
+  data_net:     # adminer, db
+
+volumes:
+  db_data:

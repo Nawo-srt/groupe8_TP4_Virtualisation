@@ -1,0 +1,5 @@
+# Fins de ligne Unix (LF) partout : évite les problèmes entre Windows et Linux
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary

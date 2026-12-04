@@ -1,0 +1,7 @@
+# Secrets : ne jamais versionner .env
+.env
+
+# Fichiers temporaires d'éditeur / système
+*.swp
+*~
+.DS_Store
