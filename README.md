@@ -12,19 +12,7 @@ Déploiement d'un portail de campus avec Docker Compose : un reverse proxy Nginx
 
 Schéma détaillé des réseaux (celui du déploiement réel) :
 
-```mermaid
-flowchart LR
-  H["Poste hôte<br/>navigateur / curl"] -->|"127.0.0.1:8080"| G["gateway<br/>Nginx reverse proxy"]
-  subgraph web_net
-    A["web-a<br/>portail-campus:1.0"]
-    B["web-b<br/>portail-campus:1.0"]
-  end
-  G -->|"portail (round-robin)"| A
-  G -->|"portail (round-robin)"| B
-  G -->|"db.localhost (admin_net)"| AD["adminer"]
-  AD -->|"SQL (data_net)"| DB[("db<br/>MariaDB")]
-  DB -.- V[("volume db_data")]
-```
+![Schéma détaillé des réseaux](docs/architecture-reseaux.png)
 
 `gateway` appartient à `web_net` et `admin_net` ; `adminer` à `admin_net` et `data_net` ; `db` uniquement à `data_net`.
 
