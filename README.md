@@ -1,7 +1,7 @@
 # Portail du campus – Devoir pratique Docker Compose (INGE4 SRT)
 
 **Groupe :** 08
-**Membres :** Naomy *(nom)*, Mildred *(nom)*, Bouli Onanda Gregory Leger
+**Membres :** Kengne Takoumbo Ange Naomy, Mukete Mildred Esimo, Bouli Onanda Gregory Leger
 **Environnement :** Ubuntu (machine virtuelle), Docker Engine + plugin Docker Compose v2
 
 Déploiement d'un portail de campus avec Docker Compose : un reverse proxy Nginx (`gateway`) répartit les requêtes entre deux serveurs web (`web-a`, `web-b`) construits à partir de la même image, et donne accès à Adminer pour consulter une base MariaDB (`db`).
