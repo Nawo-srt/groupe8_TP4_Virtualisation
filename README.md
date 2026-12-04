@@ -1,6 +1,6 @@
 # Portail du campus – Devoir pratique Docker Compose (INGE4 SRT)
 
-**Groupe :** 08
+**Groupe 08:**
 **Membres :** Kengne Takoumbo Ange Naomy, Mukete Mildred Esimo, Bouli Onanda Gregory Leger
 **Environnement :** Ubuntu (machine virtuelle), Docker Engine + plugin Docker Compose v2
 
